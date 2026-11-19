@@ -22,7 +22,7 @@ export const translations = {
     featuresDescription:
       "我们在全城的合作球场部署了智能摄像头系统，只要你在这些球场踢球，就能免费获得专业的运动数据分析。",
     smartCoverage: "智能球场覆盖",
-    smartCoverageDesc: "我们与全城多个球场合作，部署了双摄像头系统。在任何合作球场踢球，都能自动记录你的表现。",
+    smartCoverageDesc: "我们与全城多个球场合作，部署了趣踢摄像头系统。在任何合作球场踢球，都能自动记录你的表现。",
     freeAnalysis: "免费数据分析",
     freeAnalysisDesc: "跑动距离、速度、热力图等全部功能完全免费。让每个足球爱好者都能了解自己的表现。",
     socialFeatures: "社交互动功能",
@@ -131,7 +131,7 @@ export const translations = {
       "We've deployed smart camera systems at partner fields across the city. Just play football at these fields and get professional sports data analysis for free.",
     smartCoverage: "Smart Field Coverage",
     smartCoverageDesc:
-      "We partner with multiple fields across the city, deploying dual-camera systems. Play at any partner field and automatically record your performance.",
+      "We partner with multiple fields across the city, deploying the Quti camera system. Play at any partner field and automatically record your performance.",
     freeAnalysis: "Free Data Analysis",
     freeAnalysisDesc:
       "Running distance, speed, heat maps, and every other feature are completely free. Let every football enthusiast understand their performance.",
