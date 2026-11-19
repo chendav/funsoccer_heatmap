@@ -61,11 +61,11 @@ export default function Hero({ language }: HeroProps) {
             </div>
             <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 border border-white/30">
               <Check className="h-5 w-5 text-green-400" />
-              <span className="font-medium text-white">{t.noCreditCard}</span>
+              <span className="font-medium text-white">{t.allFeaturesOpen}</span>
             </div>
             <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 border border-white/30">
               <Check className="h-5 w-5 text-green-400" />
-              <span className="font-medium text-white">{t.upgradeAnytime}</span>
+              <span className="font-medium text-white">{t.freeForever}</span>
             </div>
           </div>
         </div>
