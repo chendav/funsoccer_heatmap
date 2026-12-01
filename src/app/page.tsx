@@ -63,7 +63,7 @@ export default function Home() {
           <div className="relative">
             <div className="flex justify-center">
               <a
-                href="https://funsoccer-v14-demo.vercel.app/"
+                href={`https://funsoccer-v14-demo.vercel.app/${language === "en" ? "?lang=en" : ""}`}
                 className="group block max-w-5xl w-full rounded-2xl text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
               >
                 <div className="relative">
