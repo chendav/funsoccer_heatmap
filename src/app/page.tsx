@@ -47,7 +47,7 @@ export default function Home() {
       <Features language={language} />
 
       {/* Mobile App Showcase */}
-      <section className="py-20 px-4 bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
+      <section id="app-showcase" className="scroll-mt-20 py-20 px-4 bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -62,17 +62,26 @@ export default function Home() {
 
           <div className="relative">
             <div className="flex justify-center">
-              <div className="relative max-w-5xl w-full">
-                <Image
-                  src="/app_pages.png"
-                  alt={language === "zh" ? "趣踢移动应用界面展示" : "FunSoccer Mobile App Interface"}
-                  width={2142}
-                  height={844}
-                  className="w-full h-auto rounded-2xl shadow-2xl border border-gray-200"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent rounded-2xl pointer-events-none"></div>
-              </div>
+              <a
+                href="https://funsoccer-v14-demo.vercel.app/"
+                className="group block max-w-5xl w-full rounded-2xl text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
+                <div className="relative">
+                  <Image
+                    src="/app_pages.png"
+                    alt=""
+                    width={2142}
+                    height={844}
+                    className="w-full h-auto rounded-2xl shadow-2xl border border-gray-200"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent rounded-2xl pointer-events-none"></div>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white group-hover:bg-blue-700">
+                  {language === "zh" ? "体验比赛演示" : "Try the match demo"}
+                  <span aria-hidden="true">→</span>
+                </span>
+              </a>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8 mt-16">
