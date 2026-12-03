@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Hero from "@/components/landing/Hero";
 import Features from "@/components/landing/Features";
@@ -16,6 +16,11 @@ import { type Language } from "@/lib/translations";
 
 export default function Home() {
   const [language, setLanguage] = useState<Language>("zh");
+
+  useEffect(() => {
+    const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+    if (requestedLanguage === "en" || requestedLanguage === "zh") setLanguage(requestedLanguage);
+  }, []);
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === "zh" ? "en" : "zh"));
@@ -82,6 +87,19 @@ export default function Home() {
                   <span aria-hidden="true">→</span>
                 </span>
               </a>
+            </div>
+
+            <div className="mt-5 text-center">
+              <a
+                id="give-feedback"
+                href={`https://funsoccer-v14-demo.vercel.app/feedback.html?source=landing_page&lang=${language}`}
+                className="inline-flex min-h-11 scroll-mt-24 items-center rounded px-2 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+              >
+                {language === "zh" ? "提供反馈" : "Give Feedback"}
+              </a>
+              <p className="text-sm text-gray-600">
+                {language === "zh" ? "帮助我们改善你的踢球体验。" : "Help us improve your football experience."}
+              </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8 mt-16">
