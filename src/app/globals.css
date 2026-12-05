@@ -54,6 +54,14 @@ html, body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Keep the existing pictogram and omit its printed Chinese caption in English. */
+[lang="en"] > header .landing-brand-icon {
+  background-color: #3a308b;
+}
+[lang="en"] > header .landing-brand-icon img {
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 66% 65%, 66% 100%, 0 100%);
+}
+
 /* 移动端适配：屏幕宽度小于600px时优化布局 */
 @media (max-width: 600px) {
   html, body {

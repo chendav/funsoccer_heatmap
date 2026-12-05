@@ -12,7 +12,7 @@ import CTA from "@/components/landing/CTA";
 import Footer from "@/components/landing/Footer";
 import LanguageToggle from "@/components/landing/LanguageToggle";
 import LoginButton from "@/components/auth/LoginButton";
-import { type Language } from "@/lib/translations";
+import { translations, type Language } from "@/lib/translations";
 
 export default function Home() {
   const [language, setLanguage] = useState<Language>("zh");
@@ -27,21 +27,17 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" lang={language}>
       {/* Header with language toggle */}
       <header className="bg-white shadow-sm border-b sticky top-0 z-50">
         <div className="landing-header max-w-6xl mx-auto px-4 py-4 flex gap-4 items-center">
           <div className="mr-auto flex items-center gap-3">
-            <Image
-              src="/logo_funsoccer.png"
-              alt="趣踢 FunSoccer"
-              width={32}
-              height={32}
-              className="w-8 h-8"
-            />
-            <h1 className="text-xl md:text-2xl font-bold text-gray-900">趣踢 FunSoccer</h1>
+            <span className="landing-brand-icon">
+              <Image src="/logo_funsoccer.png" alt="" width={32} height={32} className="w-8 h-8" />
+            </span>
+            <h1 className="text-xl md:text-2xl font-bold text-gray-900">{translations[language].productName}</h1>
           </div>
-          <LoginButton className="landing-account" />
+          <LoginButton className="landing-account" language={language} />
           <LanguageToggle language={language} onToggle={toggleLanguage} />
         </div>
       </header>
@@ -71,7 +67,7 @@ export default function Home() {
               >
                 <div className="relative">
                   <Image
-                    src="/app_pages.png"
+                    src={language === "en" ? "/app-pages-en.webp" : "/app_pages.png"}
                     alt=""
                     width={2142}
                     height={844}

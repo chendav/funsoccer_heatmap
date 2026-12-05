@@ -2,6 +2,12 @@ export const translations = {
   zh: {
     // Header
     productName: "趣踢 FunSoccer",
+    logIn: "登录",
+    logOut: "登出",
+    dashboard: "仪表板",
+    leaderboard: "排行榜",
+    userAvatar: "用户头像",
+    loginUnavailable: "暂时无法登录，请稍后重试。",
     features: "功能特色",
     howToUse: "使用指南",
     pricing: "免费使用",
@@ -109,7 +115,13 @@ export const translations = {
   },
   en: {
     // Header
-    productName: "FunSoccer",
+    productName: "Funsoccer",
+    logIn: "Log in",
+    logOut: "Log out",
+    dashboard: "Dashboard",
+    leaderboard: "Leaderboard",
+    userAvatar: "User avatar",
+    loginUnavailable: "Sign-in is temporarily unavailable. Please try again later.",
     features: "Features",
     howToUse: "How to Use",
     pricing: "Free",
@@ -117,7 +129,7 @@ export const translations = {
     contact: "Contact",
 
     // Hero Section
-    heroTitle: "FunSoccer",
+    heroTitle: "Funsoccer",
     heroDescription:
       "Play football at our partner fields and get free professional sports data analysis. Track your movement, speed performance, compare with friends, and make football more engaging!",
     startFree: "Start Free",
@@ -131,7 +143,7 @@ export const translations = {
       "We've deployed smart camera systems at partner fields across the city. Just play football at these fields and get professional sports data analysis for free.",
     smartCoverage: "Smart Field Coverage",
     smartCoverageDesc:
-      "We partner with multiple fields across the city, deploying the Quti camera system. Play at any partner field and automatically record your performance.",
+      "We partner with multiple fields across the city, deploying the Funsoccer camera system. Play at any partner field and automatically record your performance.",
     freeAnalysis: "Free Data Analysis",
     freeAnalysisDesc:
       "Running distance, speed, heat maps, and every other feature are completely free. Let every football enthusiast understand their performance.",
@@ -147,7 +159,7 @@ export const translations = {
       "Use our field map to find the nearest partner field. Currently covering 50+ popular fields across the city.",
     step2Title: "Download App & Register",
     step2Desc:
-      "Download the FunSoccer app and create an account. Every feature is completely free.",
+      "Download the Funsoccer app and create an account. Every feature is completely free.",
     step3Title: "Start Playing",
     step3Desc: "When playing at partner fields, our smart cameras automatically recognize and record your sports data.",
     step4Title: "View Data Analysis",
@@ -215,7 +227,7 @@ export const translations = {
     footerSupport: "Support",
 
     // Footer
-    copyright: "© 2024 FunSoccer. All rights reserved.",
+    copyright: "© 2024 Funsoccer. All rights reserved.",
     termsOfService: "Terms of Service",
     privacyPolicy: "Privacy Policy",
     support: "Support",

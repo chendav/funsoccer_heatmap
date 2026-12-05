@@ -3,12 +3,15 @@
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import { translations, type Language } from '@/lib/translations';
 
 interface LoginButtonProps {
   className?: string;
+  language?: Language;
 }
 
-export default function LoginButton({ className }: LoginButtonProps) {
+export default function LoginButton({ className, language = 'zh' }: LoginButtonProps) {
+  const t = translations[language];
   const { isAuthenticated, user, logout } = useAuth();
   const router = useRouter();
 
@@ -25,7 +28,7 @@ export default function LoginButton({ className }: LoginButtonProps) {
         envDomain: process.env.NEXT_PUBLIC_AUTHING_DOMAIN,
         envAppId: process.env.NEXT_PUBLIC_AUTHING_APP_ID
       });
-      alert('Authentication configuration is missing. Please check environment variables.');
+      alert(t.loginUnavailable);
       return;
     }
     
@@ -96,7 +99,7 @@ export default function LoginButton({ className }: LoginButtonProps) {
           {user.avatar && (
             <img
               src={user.avatar}
-              alt={user.nickname || user.username || '用户头像'}
+              alt={user.nickname || user.username || t.userAvatar}
               className="w-8 h-8 rounded-full object-cover"
             />
           )}
@@ -110,7 +113,7 @@ export default function LoginButton({ className }: LoginButtonProps) {
           onClick={() => router.push('/dashboard')}
           className="text-blue-600 hover:text-blue-800"
         >
-          仪表板
+          {t.dashboard}
         </Button>
         <Button
           variant="outline"
@@ -118,7 +121,7 @@ export default function LoginButton({ className }: LoginButtonProps) {
           onClick={() => router.push('/leaderboard')}
           className="text-green-600 hover:text-green-800"
         >
-          排行榜
+          {t.leaderboard}
         </Button>
         <Button
           variant="outline"
@@ -126,7 +129,7 @@ export default function LoginButton({ className }: LoginButtonProps) {
           onClick={handleLogout}
           className="text-gray-600 hover:text-gray-800"
         >
-          登出
+          {t.logOut}
         </Button>
       </div>
     );
@@ -137,7 +140,7 @@ export default function LoginButton({ className }: LoginButtonProps) {
       onClick={handleLogin}
       className={className}
     >
-      登录
+      {t.logIn}
     </Button>
   );
 }
