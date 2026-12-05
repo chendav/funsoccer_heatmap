@@ -78,6 +78,26 @@ html, body {
     min-width: 0 !important;
     padding: 0;
   }
+  .landing-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .landing-header button {
+    width: auto;
+    min-height: 44px;
+  }
+  .landing-header > button:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .landing-header > div.landing-account {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    row-gap: 4px;
+  }
 }
 
 :root {

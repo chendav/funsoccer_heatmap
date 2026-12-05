@@ -30,8 +30,8 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Header with language toggle */}
       <header className="bg-white shadow-sm border-b sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
+        <div className="landing-header max-w-6xl mx-auto px-4 py-4 flex gap-4 items-center">
+          <div className="mr-auto flex items-center gap-3">
             <Image
               src="/logo_funsoccer.png"
               alt="趣踢 FunSoccer"
@@ -41,10 +41,8 @@ export default function Home() {
             />
             <h1 className="text-xl md:text-2xl font-bold text-gray-900">趣踢 FunSoccer</h1>
           </div>
-          <div className="flex items-center gap-4">
-            <LoginButton />
-            <LanguageToggle language={language} onToggle={toggleLanguage} />
-          </div>
+          <LoginButton className="landing-account" />
+          <LanguageToggle language={language} onToggle={toggleLanguage} />
         </div>
       </header>
 

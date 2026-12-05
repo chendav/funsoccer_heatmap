@@ -17,7 +17,7 @@ export default function LanguageToggle({ language, onToggle }: LanguageTogglePro
       onClick={onToggle}
     >
       <Globe className="h-4 w-4" />
-      <span className="font-medium">{language === "zh" ? "EN" : "中文"}</span>
+      <span className="font-medium" lang={language === "zh" ? "en" : "zh"}>{language === "zh" ? "English" : "中文"}</span>
     </Button>
   )
 } 
