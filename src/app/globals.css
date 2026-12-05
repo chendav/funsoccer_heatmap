@@ -87,7 +87,7 @@ html, body {
     width: auto;
     min-height: 44px;
   }
-  .landing-header > button:last-child {
+  .landing-language {
     grid-column: 3;
     grid-row: 1;
   }
