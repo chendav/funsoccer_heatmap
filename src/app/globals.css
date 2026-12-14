@@ -62,6 +62,10 @@ html, body {
   clip-path: polygon(0 0, 100% 0, 100% 65%, 66% 65%, 66% 100%, 0 100%);
 }
 
+html:has(#product-film[open]), body:has(#product-film[open]) {
+  overflow: hidden;
+}
+
 /* 移动端适配：屏幕宽度小于600px时优化布局 */
 @media (max-width: 600px) {
   html, body {

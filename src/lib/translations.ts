@@ -19,6 +19,9 @@ export const translations = {
     heroDescription:
       "在我们合作的球场踢球，免费获取你的运动数据分析。看看你的跑动轨迹、速度表现，和朋友比较进步，让踢球变得更有趣！",
     startFree: "免费开始",
+    watchFilm: "观看宣传片",
+    filmTitle: "趣踢宣传片 · 记录你的每一滴汗水",
+    closeFilm: "关闭影片",
     findFields: "找附近球场",
     freeToUse: "完全免费使用",
     allFeaturesOpen: "全部功能开放",
@@ -133,6 +136,9 @@ export const translations = {
     heroDescription:
       "Play football at our partner fields and get free professional sports data analysis. Track your movement, speed performance, compare with friends, and make football more engaging!",
     startFree: "Start Free",
+    watchFilm: "Watch the film",
+    filmTitle: "Funsoccer · Every Drop of Sweat Counts",
+    closeFilm: "Close film",
     findFields: "Find Nearby Fields",
     freeToUse: "Completely free to use",
     allFeaturesOpen: "All features included",

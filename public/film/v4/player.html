@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a10">
+<title>FunSoccer · Every Drop of Sweat Counts.</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#47f5de}
+body{margin:0;background:#030609;color:#f5faff;font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+button:hover{color:var(--accent)}
+button:disabled{opacity:.72;cursor:wait}
+button svg{width:23px;height:23px;fill:currentColor;flex:none}
+[hidden]{display:none!important}
+#player{position:relative;background:#030609;display:grid;place-items:center;height:100vh;height:100dvh;width:100vw;isolation:isolate}
+#picture{position:relative;aspect-ratio:16/9;width:min(100vw,177.7778vh);width:min(100vw,177.7778dvh);container-type:inline-size;overflow:hidden}
+canvas,video{display:block;width:100%;height:100%;background:#030609}
+#cover{position:absolute;inset:0;background:#05090f url(hero.jpg) center center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:7.3%;z-index:3}
+h1{font-size:8.1cqw;line-height:1;letter-spacing:-.055em;font-weight:740;margin:0}
+.tag{font-size:2.61cqw;line-height:1.15;font-weight:540;letter-spacing:-.025em;color:var(--accent);margin:1.62cqw 0 4cqw}
+#start{height:clamp(42px,4.25cqw,74px);background:var(--accent);color:#031310;border-radius:100px;gap:1cqw;font-size:clamp(14px,1.27cqw,23px);font-weight:700;padding:0 2cqw;transition:transform .18s,background .18s}
+#start:hover{transform:scale(1.025);background:#87ffed}
+#start svg{width:1.1em;height:1.1em}
+#start span+span{padding-left:1.06cqw;border-left:1px solid #04252055;font-size:.89em;font-weight:530;letter-spacing:.02em}
+#captions{pointer-events:none;text-align:center;position:absolute;left:0;right:0;bottom:5%;font-size:clamp(15px,2.1cqw,38px);line-height:1.6;font-weight:500;transition:bottom .16s}
+#captions span{white-space:pre-line;padding:.12em .53em;background:#000c;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:.21em}
+#captions span:empty{display:none}
+#player.visible #captions{bottom:max(16%,80px)}
+#ui{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .22s;z-index:2}
+.visible #ui,#ui:has(:focus-visible){opacity:1}
+#player.idle{cursor:none}
+#home{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));border-radius:40px;font-size:14px;height:40px;background:#061017bf;gap:6px;padding:0 14px 0 10px}
+#tray{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#03080de8 68%);padding:34px max(2.2vw,16px) max(10px,env(safe-area-inset-bottom))}
+#row{display:flex;align-items:center;gap:5px}
+#row button{height:44px;min-width:44px;padding:0 8px;border-radius:8px}
+.visible #ui :is(#home,#tray),#ui:has(:focus-visible) :is(#home,#tray){pointer-events:auto}
+#cc{font-size:14px;font-weight:640;position:relative}
+#cc[aria-pressed=true]{color:var(--accent)}
+#cc[aria-pressed=true]:after{content:"";position:absolute;bottom:5px;left:10px;right:10px;border-bottom:2px solid currentColor}
+#clock{font-variant-numeric:tabular-nums;font-size:14px;color:#c9d6dd;flex:1;margin-left:8px}
+#seek{appearance:none;width:100%;margin:0;height:18px;background:none;display:block;accent-color:var(--accent)}
+#seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--prog,0%),#b6cfd653 var(--prog,0%))}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--accent)}
+#seek::-moz-range-track{background:#b6cfd653;height:4px}
+#seek::-moz-range-progress{background:var(--accent);height:4px}
+#seek::-moz-range-thumb{background:var(--accent);border:0;border-radius:50%}
+#error{position:absolute;background:#04171a;padding:1rem 2rem;border-radius:12px;top:1%;max-width:90%;z-index:5}
+@media(max-aspect-ratio:4/5){
+ #player.intro #picture{height:100%;width:100%;aspect-ratio:auto}
+ #cover{background-position:calc(50% - 21.3dvh) 0%;background-size:auto 55%;justify-content:flex-start;padding:54dvh 0 0;align-items:center}
+ #cover:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,#05090f 57%);pointer-events:none}
+ #cover>*{z-index:1}
+ h1{font-size:14.4cqw}.tag{font-size:4.9cqw;margin:2.2cqw 0 4.5dvh}
+ #start{gap:12px;padding:0 25px;height:50px;font-size:16px}#start span+span{padding-left:12px}
+ #captions,#player.visible #captions{position:fixed;top:calc(50dvh + 30vw);bottom:auto;padding:0 3vw}
+}
+@media(max-width:750px) and (min-aspect-ratio:4/5){
+ #start{font-size:12px;height:34px}.settings{gap:6px;bottom:0}.settings button{height:32px}
+ #row{gap:0}#clock{font-size:12px;margin:0}#tray{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#lens{position:absolute;inset:0;pointer-events:none;object-fit:contain}
+#screen{touch-action:manipulation}
+#captions{z-index:1}
+#picture{background:#030609}
+#movie {object-fit:contain}
+#home {color:#48f6de;padding:0 16px}
+#home:not([hidden]) {pointer-events:auto}
+#ui:has(#home:not([hidden])) {opacity:1}
+#start:not(:disabled) {cursor:pointer}
+#picture {color-scheme:dark}
+</style>
+</head>
+<body>
+<main id="player" class="intro">
+ <div id="picture">
+  <canvas id="screen" width="960" height="540" role="img" aria-label="FunSoccer 产品影片"></canvas>
+  <video id="lens" playsinline muted hidden preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <video id="movie" playsinline hidden preload="metadata"></video>
+  <audio id="score" preload="auto" hidden></audio>
+  <div id="captions"><span id="cue"></span></div>
+  <section id="cover">
+   <h1 lang="en">FunSoccer</h1>
+   <p class="tag" lang="en">Every Drop of Sweat Counts.</p>
+   <button id="start" type="button" disabled><svg viewBox="0 0 24 24"><path d="M5 3.5Q5 2 6.6 3L21 11Q22.5 12 21 13L6.6 21Q5 22 5 20Z"/></svg><span id="action">载入中</span><span>01:30</span></button>
+  </section>
+ </div>
+ <nav id="ui" hidden aria-label="播放控制">
+  <button id="home" hidden></button>
+  <div id="tray">
+   <input id="seek" type="range" min="0" max="90" step="0.01" value="0" aria-label="播放进度">
+   <div id="row">
+    <button id="play"></button><button id="sound"></button>
+    <span id="clock">00:00 / 01:30</span>
+    <button id="cc" aria-pressed="false" title="中文字幕 (C)">字幕</button>
+    <button id="expand"></button>
+   </div>
+  </div>
+ </nav>
+ <div id="error" role="alert" hidden></div>
+</main>
+<script src="art.js"></script>
+<script src="render.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
