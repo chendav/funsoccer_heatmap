@@ -49,7 +49,7 @@ export default function ProductFilm({ language }: { language: Language }) {
         {playing && (
           <iframe
             title={t.filmTitle}
-            src={`/film/v4/player.html?lang=${language}`}
+            src={`/film/v6/player.html?lang=${language}`}
             allow="autoplay; fullscreen"
             allowFullScreen
             className="block h-full w-full border-0 bg-[#030609] sm:aspect-video sm:h-auto"
